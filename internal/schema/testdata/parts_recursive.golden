@@ -1,0 +1,9 @@
+KIND:     Widget
+GROUP:    example.com
+VERSION:  v1
+FIELD:    spec.parts <[]object>
+
+FIELDS:
+  name <string>
+    Name of the part.
+  subparts <[]object> (recursive)

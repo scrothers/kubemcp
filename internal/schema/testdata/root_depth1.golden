@@ -1,0 +1,19 @@
+KIND:     Widget
+GROUP:    example.com
+VERSION:  v1
+
+DESCRIPTION:
+  Widget is a test kind.
+  It spans two lines.
+
+FIELDS:
+  apiVersion <string>
+    APIVersion defines the versioned schema.
+  kind <string>
+  metadata <object> …
+    Standard object metadata.
+  spec <object> -required- …
+    Desired state.
+  status <object> …
+
+Fields marked … have nested fields; pass a deeper depth or path=<field> to expand them.

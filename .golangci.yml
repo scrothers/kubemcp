@@ -1,0 +1,70 @@
+version: "2"
+
+run:
+  timeout: 10m
+  tests: true
+
+# Linters beyond the standard set; CI runs this exact config.
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - cyclop
+    - errname
+    - errorlint
+    - fatcontext
+    - funlen
+    - gochecknoinits
+    - godot
+    - gosec
+    - intrange
+    - misspell
+    - nilerr
+    - nilnil
+    - nolintlint
+    - prealloc
+    - revive
+    - unconvert
+    - usestdlibvars
+    - wastedassign
+    - whitespace
+  settings:
+    cyclop:
+      max-complexity: 20
+    funlen:
+      lines: 120
+      statements: 80
+    misspell:
+      locale: US
+    nilnil:
+      # A nil map or slice is a usable empty value, so (nil map, nil)
+      # is not ambiguous. Pointers, interfaces, funcs and channels are.
+      checked-types:
+        - ptr
+        - func
+        - iface
+        - chan
+        - uintptr
+        - unsafeptr
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - errcheck
+          - gosec
+          - funlen
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

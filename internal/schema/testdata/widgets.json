@@ -1,0 +1,48 @@
+{
+  "openapi": "3.0.0",
+  "components": {
+    "schemas": {
+      "com.example.v1.Widget": {
+        "description": "Widget is a test kind.\nIt spans two lines.",
+        "type": "object",
+        "required": ["spec"],
+        "x-kubernetes-group-version-kind": [{"group": "example.com", "version": "v1", "kind": "Widget"}],
+        "properties": {
+          "apiVersion": {"type": "string", "description": "APIVersion defines the versioned schema. More text follows here."},
+          "kind": {"type": "string"},
+          "metadata": {"allOf": [{"$ref": "#/components/schemas/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"}], "default": {}, "description": "Standard object metadata."},
+          "spec": {
+            "type": "object",
+            "description": "Desired state.",
+            "required": ["size"],
+            "properties": {
+              "size": {"x-kubernetes-int-or-string": true, "description": "Size of the widget. Can be 3 or \"3Gi\"."},
+              "tags": {"type": "object", "additionalProperties": {"type": "string"}},
+              "parts": {"type": "array", "items": {"$ref": "#/components/schemas/com.example.v1.Part"}},
+              "extra": {"x-kubernetes-preserve-unknown-fields": true},
+              "anything": {},
+              "matrix": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}}
+            }
+          },
+          "status": {"type": "object", "properties": {"ready": {"type": "boolean"}}}
+        }
+      },
+      "com.example.v1.Part": {
+        "type": "object",
+        "description": "A part.",
+        "properties": {
+          "name": {"type": "string", "description": "Name of the part."},
+          "subparts": {"type": "array", "items": {"$ref": "#/components/schemas/com.example.v1.Part"}}
+        }
+      },
+      "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta": {
+        "type": "object",
+        "description": "ObjectMeta is metadata.",
+        "properties": {
+          "name": {"type": "string"},
+          "labels": {"type": "object", "additionalProperties": {"type": "string", "default": ""}}
+        }
+      }
+    }
+  }
+}

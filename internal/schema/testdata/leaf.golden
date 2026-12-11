@@ -1,0 +1,7 @@
+KIND:     Widget
+GROUP:    example.com
+VERSION:  v1
+FIELD:    spec.size <int-or-string>
+
+DESCRIPTION:
+  Size of the widget. Can be 3 or "3Gi".
